@@ -32,6 +32,8 @@ limit + envio via Resend, deploy em Cloudflare Workers.
 - `public/_headers` — headers de segurança dos assets servidos direto pelo
   binding `ASSETS` do Cloudflare (ver "Arquitetura")
 - `scripts/check-secrets.mjs` — scanner de segredos do pre-commit
+- `infra/cloudflare/` — regras de WAF e rate limiting da zona, aplicadas via
+  API (ver o README da pasta)
 
 ## Arquitetura
 

@@ -1,0 +1,29 @@
+{
+  "rules": [
+    {
+      "description": "Block secret/config file probes",
+      "action": "block",
+      "expression": "not starts_with(http.request.uri.path, \"/.well-known/\") and (http.request.uri.path contains \"/.env\" or http.request.uri.path contains \"/.git\" or http.request.uri.path contains \"/.aws\" or http.request.uri.path contains \"/.ssh\" or http.request.uri.path contains \"/.idea\" or http.request.uri.path contains \"/.vscode\" or http.request.uri.path contains \"/.secrets\" or http.request.uri.path contains \"/.docker\" or http.request.uri.path contains \"/_environment\" or ends_with(http.request.uri.path, \".bak\") or ends_with(http.request.uri.path, \".sql\") or ends_with(http.request.uri.path, \".log\") or ends_with(http.request.uri.path, \"~\") or ends_with(http.request.uri.path, \"_history\") or ends_with(http.request.uri.path, \".properties\") or ends_with(http.request.uri.path, \".yml\") or ends_with(http.request.uri.path, \".yaml\") or ends_with(http.request.uri.path, \".rb\") or ends_with(http.request.uri.path, \".axd\") or ends_with(http.request.uri.path, \"/credentials\"))"
+    },
+    {
+      "description": "Block PHP/WordPress/CMS probes (no PHP on this zone)",
+      "action": "block",
+      "expression": "http.request.uri.path contains \".php\" or http.request.uri.path contains \"/wp-\" or http.request.uri.path contains \"/wordpress\" or http.request.uri.path contains \"/phpmyadmin\" or http.request.uri.path contains \"/cgi-bin\" or http.request.uri.path contains \"/vendor/phpunit\""
+    },
+    {
+      "description": "Block known scanner and attack-tool user agents",
+      "action": "block",
+      "expression": "http.user_agent contains \"l9scan\" or http.user_agent contains \"leakix\" or http.user_agent contains \"zgrab\" or http.user_agent contains \"masscan\" or http.user_agent contains \"Nuclei\" or http.user_agent contains \"nuclei\" or http.user_agent contains \"sqlmap\" or http.user_agent contains \"Nikto\" or http.user_agent contains \"nikto\" or http.user_agent contains \"Nmap\" or http.user_agent contains \"dirbuster\" or http.user_agent contains \"gobuster\" or http.user_agent contains \"ffuf\" or http.user_agent contains \"wpscan\" or http.user_agent eq \"\""
+    },
+    {
+      "description": "Block traffic on non-standard edge ports",
+      "action": "block",
+      "expression": "cf.edge.server_port ne 443 and cf.edge.server_port ne 80"
+    },
+    {
+      "description": "Challenge headless browsers and cloud-hosted clients (not verified bots)",
+      "action": "managed_challenge",
+      "expression": "not cf.client.bot and (http.user_agent contains \"HeadlessChrome\" or http.user_agent contains \"PhantomJS\" or ip.src.asnum in {16509 14618 396982 15169 8075 14061 24940 16276 63949 20473 45102 132203 51167})"
+    }
+  ]
+}

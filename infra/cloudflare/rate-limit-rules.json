@@ -1,0 +1,18 @@
+{
+  "rules": [
+    {
+      "description": "Per-IP burst limit (60 req / 10s, excluding static assets)",
+      "action": "block",
+      "expression": "not starts_with(http.request.uri.path, \"/_next/static/\")",
+      "ratelimit": {
+        "characteristics": [
+          "ip.src",
+          "cf.colo.id"
+        ],
+        "period": 10,
+        "requests_per_period": 60,
+        "mitigation_timeout": 10
+      }
+    }
+  ]
+}
